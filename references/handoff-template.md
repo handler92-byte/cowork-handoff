@@ -42,11 +42,10 @@ Finish with exactly one yes/no question: <the one decision that unlocks the next
 
 ## Notes on filling it
 - CONTEXT is facts, not rationale. Cut sentences that justify the ask.
-- - INPUTS is where most handoffs fail: a path the user had in their head and never wrote down. Ask for it in the originating chat.
-  - - STAGES: every gate names what the session stops for and what it needs back from the user. A stage without a gate runs straight into the next one — say so if that is intended.
-    - - Gate wording: "Stop and show me X. Do not start Stage N+1 until I approve." Not "let me know if".
-      - - The CLOSING question is single and binary. If two decisions are needed, the second one belongs in the session note, not the closing.
-        - - For batch file jobs, add the bulk rule: download as ZIP → extract → connect the folder → one local script run. Never per-file MCP.
-          - - For anything that could fire an automation (CRM record creation, automation scenario, email send, mailing-list write): the prompt says confirm before each live action, and names a test target where one exists.
-            - - For code: mandatory git branch, no logic changes unless listed, CSS/config-only when that is the scope.
-              - 
+- INPUTS is where most handoffs fail: a path the user had in their head and never wrote down. Ask for it in the originating chat.
+- STAGES: every gate names what the session stops for and what it needs back from the user. A stage without a gate runs straight into the next one — say so if that is intended.
+- Gate wording: "Stop and show me X. Do not start Stage N+1 until I approve." Not "let me know if".
+- The CLOSING question is single and binary. If two decisions are needed, the second one belongs in the session note, not the closing.
+- For batch file jobs, add the bulk rule: download as ZIP → extract → connect the folder → one local script run. Never per-file MCP.
+- For anything that could fire an automation (CRM record creation, automation scenario, email send, mailing-list write): the prompt says confirm before each live action, and names a test target where one exists.
+- For code: mandatory git branch, no logic changes unless listed, CSS/config-only when that is the scope.

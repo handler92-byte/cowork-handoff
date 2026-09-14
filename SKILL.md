@@ -9,7 +9,7 @@ A handoff prompt is a complete brief for a Claude session that has none of this 
 
 Three outputs, in this order:
 1. A model + effort recommendation, with the user's confirmation (or their own choice) before the prompt is written.
-2. The handoff prompt as a `.txt` file in outputs (paste-ready), Latin filename.
+2. The handoff prompt as a `.txt` file in outputs (paste-ready), with an ASCII filename — letters, digits and hyphens only. Non-Latin characters (Hebrew, Arabic, CJK) can arrive garbled when a file moves between systems, and this is the one file that gets pasted into a fresh session; if you only work in English this rule costs you nothing.
 3. A three-line note: what the session will need from the user at the start, and what it will produce.
 
 ## Workflow

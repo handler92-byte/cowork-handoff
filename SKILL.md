@@ -18,7 +18,7 @@ Three outputs, in this order:
 Pull from the conversation, not from assumptions: the goal, every fact already established, decisions already made, constraints the user stated, files and folders involved (exact paths, Drive links, board IDs), what was ruled out and why, and what the finished deliverable looks like. Anything the user corrected earlier in the chat goes in as a hard rule. If a load-bearing fact is missing, ask one question. Do not ask about things the session can discover itself.
 
 ### Step 2 — Assess the task, recommend a model, get the user's choice
-Read `references/model-selection.md`. Classify the task (research-and-draft, document production, batch file processing, code build or edit, review, audit/analysis, vision) and decide which model and effort level would do it best, from the table there. Then, before writing anything, put the recommendhation to the user in one short message:
+Read `references/model-selection.md`. Classify the task (research-and-draft, document production, batch file processing, code build or edit, review, audit/analysis, vision) and decide which model and effort level would do it best, from the table there. Then, before writing anything, put the recommendation to the user in one short message:
 
 "Best fit for this is [model] at [effort] — [one clause why]. Is that model available to you in Cowork right now, and do you want to use it? If you'd rather run it on something else (credits, preference), name the model and I'll write for that."
 

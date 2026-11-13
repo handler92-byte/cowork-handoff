@@ -18,14 +18,14 @@ Three outputs, in this order:
 Pull from the conversation, not from assumptions: the goal, every fact already established, decisions already made, constraints the user stated, files and folders involved (exact paths, Drive links, board IDs), what was ruled out and why, and what the finished deliverable looks like. Anything the user corrected earlier in the chat goes in as a hard rule. If a load-bearing fact is missing, ask one question. Do not ask about things the session can discover itself.
 
 ### Step 2 — Assess the task, recommend a model, get the user's choice
-Read `references/model-selection.md`. Classify the task (research-and-draft, document production, batch file processing, code build or edit, review, audit/analysis, vision) and decide which model and effort level would do it best, from the table there. Then, before writing anything, put the recommendation to the user in one short message:
+Read `references/model-selection.md`. Classify the task (research-and-draft, document production, batch file processing, code build or edit, review, audit/analysis, vision) and decide which model and effort level would do it best, from the table there. Then, before writing anything, put the recommendhation to the user in one short message:
 
 "Best fit for this is [model] at [effort] — [one clause why]. Is that model available to you in Cowork right now, and do you want to use it? If you'd rather run it on something else (credits, preference), name the model and I'll write for that."
 
 Wait for the answer. The user chooses; availability and remaining credits for a given model are theirs to judge, not the skill's. The prompt is then shaped for the model they name, not the one recommended. If they name a model the reference file doesn't cover, say so in one line and apply the general rules plus the closest documented model's shaping.
 
 ### Step 3 — Write the prompt
-Read `references/handoff-template.md` and fill it in that order. Then read the section of `references/model-selection.md` for the confirmed model and apply its prompt-shaping rules — these change wording, not structure (for example, Opus 5 needs an explicit length cap and no "verify your work" lines; Fable 5.1 needs the autonomy block and a request for progress text; Sonnet 5 needs scope stated explicitly on every item).
+Read `references/handoff-template.md` and fill it in that order. Then read the section of `references/model-selection.md` for the confirmed model and apply its prompt-shaping rules — these change wording, not structure (for example, Opus 5 needs an explicit length cap and no "verify your work" lines; Fable 5.2 gets the finishing block at low/medium, named no-approval steps instead of blanket caution, a progress line, a subagent-cost line and the communicating-clearly block for the recap; Sonnet 5.5 gets the Sonnet 5 rules plus the carry-through block at low/medium and the stop-when-done block at xhigh/max; Haiku 5.5 gets the date line, the search nudge, and the same carry-through block).
 
 Always include the standing rules in `references/session-rules.md` that apply to the task. Skip the ones that don't; do not paste all of them every time.
 

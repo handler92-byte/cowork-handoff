@@ -1,41 +1,44 @@
 # Model selection and prompt shaping
 
-Sources: Anthropic's docs, read 13 Nov 2026 — models overview, "Prompting Claude Fable 5.2", "Prompting Claude Sonnet 5.5", "Prompting Claude Haiku 5.5". The Opus 5.5 section is from the Opus 5.5 pages read 27 Sep 2026; the Fable 5.1, Opus 5 and Sonnet 5 sections are from pages read 4 Sep 2026 and are kept for users who still pick those models. Behaviour notes are what those pages say, not what the model remembers. Re-read the docs if this file is more than ~3 months old or a model appears in the Cowork picker that is not listed here.
+Sources: Anthropic's docs. Read 26 Dec 2026: models overview, effort, "Prompting Claude Opus 5.6", "What's new in Claude Opus 5.6", "Prompting Claude Sonnet 5.6", "Prompting Claude Fable 5.2". Read 13 Nov 2026: the Haiku 5.5 and Sonnet 5.5 prompting pages. Read 27 Sep 2026: the Opus 5.5 pages. Read 4 Sep 2026: Fable 5.1, Opus 5 and Sonnet 5, kept for users who still pick those models and as base layers. Behaviour notes are what those pages say, not what the model remembers; where a note was measured on an earlier version, it says so. Re-read the docs if this file is more than ~3 months old or a model appears in the Cowork picker that is not listed here.
 
 Recommend from this table with the reason, then ask the user whether that model is available to them and whether they want to use it. They decide — availability and credits per model are theirs to judge. Shape the prompt for the model they name.
 
-## Current line-up (models overview, 13 Nov 2026)
+## Current line-up (models overview, 26 Dec 2026)
 
-| Model | Positioning in the docs | Default effort | Thinking | API price in/out per MTok |
-|---|---|---|---|---|
-| Fable 5.2 | Demanding reasoning and long-horizon agentic work | high | Adaptive, always on | $8 / $40 |
-| Opus 5.5 | Long-running agentic coding and knowledge work | medium | Adaptive, always on | $4 / $20 |
-| Sonnet 5.5 | Best combination of speed and intelligence | high | Adaptive | $2 / $10 |
-| Haiku 5.5 | High-volume, latency-sensitive tasks: classification, extraction, routing | medium | Adaptive | from $0.10 / $0.50 |
+| Model | Positioning in the docs | Default effort | Thinking | API price in/out per MTok | Knowledge cutoff |
+|---|---|---|---|---|---|
+| Fable 5.2 | Demanding reasoning and long-horizon agentic work | high | Adaptive, always on | $8 / $40 | Jun 2026 |
+| Opus 5.6 | Long-running agentic coding and knowledge work | medium | Adaptive, always on | $4 / $20 | Oct 2026 |
+| Sonnet 5.6 | Best combination of speed and intelligence | medium | Adaptive, always on | $2 / $10 | Oct 2026 |
+| Haiku 5.5 | High-volume, latency-sensitive tasks: classification, extraction, routing | medium | Adaptive | from $0.10 / $0.50 | Jun 2026 |
 
-All four: 1M context, 128K max output, knowledge cutoff Jun 2026. Fable 5.1, Fable 5, Opus 5, Sonnet 5 and Haiku 4.5 are still listed as older models (Fable 5.1 at $10/$50 — now more expensive than Fable 5.2).
+All four: 1M context, 128K max output. Opus 5.5 and Sonnet 5.5 are now listed as older models at the same prices as their 5.6 successors, so there is no price reason to stay on them. Fable 5.1, Fable 5, Opus 5, Sonnet 5 and Haiku 4.5 are also still listed.
 
-Anthropic's own guidance: if unsure, start with Opus 5.5 for most workloads; use Fable 5.2 for demanding reasoning and long-horizon agentic work, or when Opus 5.5 at higher effort still falls short. Fable 5.2 is also the model the docs position as a planner/orchestrator for other models.
+Anthropic's own guidance: if unsure, start with Opus 5.6 for most workloads; use Fable 5.2 for demanding reasoning and long-horizon agentic work, or when Opus 5.6 at higher effort still falls short. Early testers used Fable 5.2 successfully as a planner/orchestrator for other models.
 
 Effort levels: low, medium, high, xhigh, max. The Cowork picker shows Low / Medium / High / Extra / Max; reading "Extra" as xhigh is an inference from the order, not a documented mapping. Effort names rank the same on every model but do not mean the same amount of thinking — every new model's docs say to re-run an effort sweep rather than carry settings over. On every current model, effort has little effect on reply length; control length with prompting. Telling a model to "answer directly without deliberating" does not stop thinking at medium and above — lower the effort instead.
 
 ## Selection table
 
-| Task class | Recommend | Effort | Why (from the docs) |
-|---|---|---|---|
-| Research + drafting a long guide, multi-source, fact ledger | Opus 5.5 | medium; high if the session under-researches | Docs: better at knowledge work, less likely to state a wrong figure or cite the wrong source. Step up to Fable 5.2 at high for the hardest long-horizon research, or when Opus 5.5 at high fell short. |
-| Multi-app workflow: mail, calendar, cloud drive, CRM or board records | Opus 5.5 | medium | Docs single out multi-app automation; add the explore-broadly line (below) — measured gain at both medium and max. |
-| Long agentic build: skill build, multi-file code, console changes | Opus 5.5 | medium; high for large builds | Positioned for long-running agentic coding. Fable 5.2 at high when the build is the hardest kind, spans many sessions, or Opus 5.5 fell short. |
-| Code review / bug hunt on an app or a script | Opus 5.5 | medium | Docs: stronger code review, more bugs caught, fewer false alarms than Opus 5. Tell it to report everything, filter later. |
-| Document production: spreadsheets with formulas, slide decks, structured office files | Opus 5.5 | medium | Docs: spreadsheets, slides and docs it builds need less editing. Prompt with the template/style it must follow; cap written length. |
-| Vision-heavy: scanned PDFs, handwriting, charts, diagrams, screenshots | Opus 5.5 | medium; high for technical drawings | Docs: even at its lowest effort it reads dense chart values more accurately than Opus 5 at its highest. Sonnet 5.5 at high with crop/zoom tools is the cheaper alternative — the docs say that beats max without tools. |
-| Batch file processing with a script, data extraction, well-specified pipeline | Sonnet 5.5 | medium for well-specified; high for harder or longer | Docs: start agentic/multistep work at medium, high for harder runs. Add the carry-through block (below) at medium. Sonnet 5 remains a fine pick if Sonnet 5.5 is unavailable. |
-| Short, scoped, latency-sensitive jobs | Sonnet 5.5 | medium or low | Docs: chat and latency-sensitive work start at medium/low; higher effort delays the first token. Opus 5.5 at low is the alternative when the job needs judgment. |
-| Bulk classification, extraction, routing, tagging (hundreds of small items, tight spec) | Haiku 5.5 | medium (high for strict instruction following) | This is what the docs position it for. Give it the date line and the search nudge if it will look anything up; add the early-stop block for long agent prompts; compare against Sonnet 5.5 if quality matters more than cost. Not for document production, research, or anything needing judgment. |
-| Audit of a chat export / long transcript corpus | Opus 5.5 | medium–high | 1M context; knowledge-work accuracy. Fable 5.2 at high for the largest or most demanding audits. |
-| Planner / orchestrator that briefs other sessions or subagents | Fable 5.2 | high | Docs: early testers used it successfully as a planner and orchestrator for other models. Watch subagent cost (below). |
+Reasons marked (5.5) were documented for Opus 5.5 and are carried over to Opus 5.6, which has the same positioning; the 5.6 pages do not re-measure them.
 
-Default when unsure: Opus 5.5 at medium (the docs' own starting point). Reserve xhigh/max for work where a quality gain was measured. To get less thinking, lower effort — it works more reliably than prompt instructions.
+| Task class | Recommend | Effort | Why |
+|---|---|---|---|
+| Research + drafting a long guide, multi-source, fact ledger | Opus 5.6 | medium; high if the session under-researches | Positioned for knowledge work; less likely to state a wrong figure or cite the wrong source (5.5). Its writing is terser than 5.5 — add the full-detail block when nothing may be left out. Step up to Fable 5.2 at high for the hardest long-horizon research, or when Opus 5.6 at high fell short. |
+| Multi-app workflow: mail, calendar, cloud drive, CRM or board records | Opus 5.6 | medium | Multi-app automation singled out, with a measured gain from the explore-broadly line (5.5). |
+| Long agentic build: skill build, multi-file code, console changes | Opus 5.6 | medium; high for large builds | Positioned for long-running agentic coding. Fable 5.2 at high when the build is the hardest kind, spans many sessions, or Opus 5.6 fell short. |
+| Code review / bug hunt on an app or a script | Opus 5.6 | medium | Stronger code review, fewer false alarms than Opus 5 (5.5). Tell it to report everything, filter later. |
+| Document production: spreadsheets with formulas, slide decks, structured office files | Opus 5.6 | medium | Built files need less editing (5.5). Prompt with the template/style it must follow. If it must state calculated figures, add the calculation line. |
+| Legal, audit or claim documents where an omission causes harm | Opus 5.6 | medium–high | Add the full-detail block: the docs name legal review as the case where 5.6 is too terse by default. |
+| Vision-heavy: scanned PDFs, handwriting, charts, diagrams, screenshots | Opus 5.6 | medium; high for technical drawings | Reads dense chart values accurately even at low effort (5.5). Sonnet 5.6 at high with crop/zoom tools is the cheaper alternative (tools-beat-max result measured on Sonnet 5.5). |
+| Batch file processing with a script, data extraction, well-specified pipeline | Sonnet 5.6 | medium; low when cost matters and the spec is tight; high for harder or longer | Medium is the documented starting point. Low costs less and often still beats Sonnet 5.5, but checks its work less. |
+| Short, scoped, latency-sensitive jobs | Sonnet 5.6 | low | Fastest useful setting; it cannot turn thinking off. Opus 5.6 at low when the job needs judgment; Haiku 5.5 if it is still too slow. |
+| Bulk classification, extraction, routing, tagging (hundreds of small items, tight spec) | Haiku 5.5 | medium (high for strict instruction following) | This is what the docs position it for. Give it the date line and the search nudge if it will look anything up; compare against Sonnet 5.6 if quality matters more than cost. Not for document production, research, or anything needing judgment. |
+| Audit of a chat export / long transcript corpus | Opus 5.6 | medium–high | 1M context; knowledge work. Fable 5.2 at high for the largest or most demanding audits. |
+| Planner / orchestrator that briefs other sessions or subagents | Fable 5.2 | high | Early testers used it successfully in this role. Watch subagent cost (below). |
+
+Default when unsure: Opus 5.6 at medium (the docs' own starting point). Reserve xhigh/max for work where a quality gain was measured; on Sonnet 5.6 try high and xhigh before max. To get less thinking, lower effort — it works more reliably than prompt instructions.
 
 ## Prompt-shaping rules per model
 
@@ -55,7 +58,21 @@ Start at high (the API default); most capability gain is medium→high; xhigh on
 - **Don't** carry over "once you have answered something, treat that answer as done" (from Opus 5.5 chat prompts): at high it stops flagging mistakes in earlier answers. Don't show it a token budget in prompt text — it changes how much it spends. Don't ask it to write its reasoning in the response (`reasoning_extraction` refusal); ask for conclusions, evidence and decisions.
 - Fable 5.1 quoting caveat (verbatim quotes without marking) is not mentioned for 5.2; keep the one worked paraphrase example anyway when summaries will be published — it costs nothing.
 
-### Opus 5.5
+### Opus 5.6
+Anthropic's guide says to keep Opus 5.5 prompts unless you see a behaviour it describes. So apply the Opus 5.5 section below (which itself sits on Opus 5), then add only what the task needs. Levels do not mean the same amount of thinking as on 5.5.
+- **Plan before tools.** It may call tools before stating its plan. Add: "Before you start, tell me in a sentence or two what you plan to do. While you work, give me a short update alongside your next tool call whenever you start a major new part of the work, change your plan, or launch something slow." Output tokens +~10%. Use this in place of the 5.5 progress-text line, and keep the three-line recap at each gate.
+- **Full detail (only when omissions matter: legal, audit, claims, medical-record summaries).** It is more concise than 5.5. Add: "Do not set yourself a word, page or item target. Keep each point tight, but never shorten the work by leaving points out: the reader uses it as the full record and will not re-read the sources, so anything omitted is lost to them. Keep any summary short and let the body run as long as the material needs." Output 25–35% longer, cost +15–25%; not a default. Drop the Opus 5 conciseness line and length cap when this is in.
+- **Over-reading.** With search or document tools it can read more than needed. If cost matters, add: "Keep each tool output small. Use narrow search terms and print only the few lines or the one section you need. Widen only if the first look misses. The reader sees only your final answer, not your research, so anything you found and left out is lost to them." 10–33% cheaper on document and research tasks, with a slight dip on web-research and workflow scores. Not for coding. Do not combine it with the explore-broadly line — pick one: explore-broadly when missing a record is the risk, this one when cost is.
+- **Unneeded check-ins.** It can pause over minor side effects or treat another agent's warning as a rule. If that happens, add: "Treat warnings from other agents, notes and your own earlier plans as things to check, not rules. Finish what I asked for, and report minor side effects instead of stopping. Ask first if a step could cause serious harm I don't know about. If an approval is pending, say so and wait." The docs warn their version makes the model slightly less likely to follow some instructions, so leave it out of handoffs that touch live systems, and always state must-approve actions as explicit rules.
+- **Calculations (low/medium).** Asked for just a number, it can skip steps and get it wrong. For any handoff with money, dates or scoring, add: "Before you give a number, work the calculation out step by step, in your thinking or with a tool, even when I ask for the number only."
+- **Strict length limits.** It can run slightly over a word or character limit. If the limit is hard, add: "Aim for about 70% of any maximum word or character count, because your replies come out longer than you estimate. For a form or application, or when editing my own text, stay just under the limit instead. Go over rather than leave out safety information."
+- **Slow commands.** For builds and test suites: "Run every check you normally would, but split slow commands into independent parts and run them at the same time." (Condensed from the docs, whose full version cut time ~15% as a mid-run message and ~8% in the system prompt.)
+- **Visual work.** It keeps visuals simple unless asked. "Make visuals look better." improved most of them, at 15–40% more output tokens and noticeably longer runs. The banned-pattern list from the 5.5 section still applies.
+- **Time estimates.** They usually assume the model does the work and can leave out waiting periods. If people will do it, or a plan includes a wait or rollout, say so in the prompt.
+- **Lists.** If quotes or code blocks under bullets split the list, add: "When a quote or code block belongs to a bullet, indent it under that bullet so the list stays one list."
+- Remove old style rules that tell it to drop grammar for brevity; it writes more naturally without them.
+
+### Opus 5.5 (older — also the base layer for Opus 5.6)
 Anthropic's guide says existing Opus 5 prompts should perform well without changes and the Opus 5 patterns remain a reasonable starting point. So apply the Opus 5 section below, then these:
 - Delete "think step by step", "think carefully", "maximum reasoning". It always thinks and decides how much itself; effort is the control. Anthropic measured faster replies with no clear quality drop when such lines were removed.
 - Never ask it to write out its reasoning or show its thinking in the response. Those requests can be declined under the `reasoning_extraction` safeguard. Ask for conclusions, evidence and decisions instead.
@@ -75,9 +92,22 @@ Anthropic's guide says existing Opus 5 prompts should perform well without chang
 - Visual inputs: have the session read the image rather than retyping values into the prompt. For dense images, add "crop and zoom into each section before you read the numbers" and supply the highest-resolution source available.
 - Do not add the chat line "once you have answered something, treat that answer as done" to a handoff. The docs say to omit it for agentic work where later steps can reveal earlier mistakes.
 
-### Sonnet 5.5
+### Sonnet 5.6
+The guide's main advice: run the existing prompt first, then add only the text for behaviour you actually see. The Sonnet 5 rules (literal instruction following, scope on every item) and the Sonnet 5.5 section below stay as the base layer, except where this section says otherwise.
+- **Effort.** Default is medium (5.5 was high). It is more thorough than 5.5 and cost about 10% more at default levels in Claude Code testing. For cost, use low. Try high and xhigh before max, which can burn tokens for no gain or run out of room before answering. Thinking cannot be turned off.
+- **Too many questions.** Between gates, add: "Finish the whole stage before you reply. If a detail is unclear, choose the most sensible option, keep going, and say what you chose. Only stop at the gates listed, or before a step that is risky or hard to undo and that I haven't approved." The docs' version cut stops sharply but made it guess more and edit more, so pair it with the next line, and leave it out where a wrong guess is expensive. This replaces the 5.5 carry-through block.
+- **Unrequested changes.** Directly after it, add: "Make the smallest change that fully does what I asked. If I only ask a question, answer it without changing anything. If you think another change or a message to someone else would help, suggest it instead of doing it." Works well on office tasks, less on coding; it may skip small fixes you wanted, so list those.
+- **Web research.** It can keep searching too long, mostly at max. Add: "Run only a few searches at a time, and write your answer once each part of the question has a good source, instead of re-checking facts you already have." Cut web calls by 30% or more. When answers are hard to find it may stop too early: raise effort, and do not put a time limit in the prompt.
+- **Final reports.** If detail goes missing, add: "When you report on your work, mention every change you made and anything important that failed, that you assumed, or that you didn't read or test. Only state as fact what your tool results show. Leave out routine steps." Reports run 20–25% longer. Good default for batch jobs.
+- **Interruptible jobs.** If the session writes to a log or memory: "After each action that changes something, and before your next tool call, save what you did and the exact result it returned, including any ID. When you resume, don't repeat an action that your notes list as done." Use it for batch record updates.
+- **Progress.** Same plan-and-updates text as Opus 5.6; ~8% more output tokens.
+- **Formatting.** It follows formatting rules very closely, so an old "minimise Markdown" rule removes nearly all lists. State the format you want.
+- **Web page edits.** Ask it to publish an edit before testing, then run one short check of what changed. About 1 in 10 edits needed republishing. Never use this for spreadsheets or contracts, where similar wording caused more errors.
+- **Refusals.** It runs safety classifiers that 5.5 does not, so a request that worked on 5.5 may be declined.
+
+### Sonnet 5.5 (older — also the base layer for Sonnet 5.6)
 Existing Sonnet 5 prompts work unchanged; the Sonnet 5 rules below (literal instruction following, scope on every item, positive length examples, concrete design direction) remain the base layer. Then:
-- **Effort.** High is the API default for general work; for agentic/multistep tool use start at medium and go to high for harder or longer runs; chat and latency-sensitive work at medium or low. Levels are recalibrated vs Sonnet 5 — do not carry a setting over. For the hardest long-horizon work use Opus 5.5 or Fable 5.2 instead.
+- **Effort.** High is the API default for general work; for agentic/multistep tool use start at medium and go to high for harder or longer runs; chat and latency-sensitive work at medium or low. Levels are recalibrated vs Sonnet 5 — do not carry a setting over. For the hardest long-horizon work use Opus 5.6 or Fable 5.2 instead.
 - **Carry-through (low/medium).** It is more likely to check in on long tasks at those levels; thinking is short and verification can be skipped. Try higher effort first; otherwise add: "Keep working until everything I asked for is done, and only stop to ask when you can't go on without me or before a risky step. When the work is done and checked, stop and report. Don't add features, tests, files, docs or refactors that weren't asked for; if one would help, mention it at the end." The second sentence alone limits unrequested additions — it adds tests, docs and supporting files at every effort level, more at higher ones.
 - **Over-thoroughness (xhigh/max).** It starts its own review rounds, spawns reviewer subagents and makes related fixes. Add: "When the work is done and its checks pass, stop and report. Don't start extra rounds of review or hardening on your own, and don't launch reviewer subagents unless I asked for a review; if a deeper review is worth doing, say so at the end." Cut session cost by about a third in testing with no quality change.
 - **Ideas before building.** "When I ask for ideas, options or a plan, give me that and stop. Don't start building or changing anything until I say go." Needed because it moves straight from options to implementation.
@@ -87,14 +117,14 @@ Existing Sonnet 5 prompts work unchanged; the Sonnet 5 rules below (literal inst
 - **Vision.** Give it crop/zoom tools for dense charts and drawings; high with tools beat max without tools at a fraction of the cost.
 
 ### Haiku 5.5
-Positioned for high-volume, latency-sensitive classification, extraction and routing. Not for research, document production or anything needing judgment; the docs say to compare against Sonnet 5.5 whenever quality is the question. Start at medium (default); low for chat and simple high-volume items; high for knowledge work and strict instruction following.
+Positioned for high-volume, latency-sensitive classification, extraction and routing. Not for research, document production or anything needing judgment; the docs say to compare against Sonnet 5.6 whenever quality is the question. Start at medium (default); low for chat and simple high-volume items; high for knowledge work and strict instruction following.
 - **Spec it like Sonnet 5.** Treat it as literal: scope every instruction, state the format with an example, state what to do with items that don't fit.
 - **Date and search.** It needs the date stated once at the top: "The current date is <date>." If it will look anything up, add the docs' nudge: training data ends well before today; records, office holders, prices, versions, rules and anything "latest" may have changed, so search for those before answering even when sure; facts that can't change need no search; put the user's country in the query when location matters. Do not write "always search" — that triggered searches on half the prompts that needed none.
 - **Early stopping on long agent prompts (low).** Add the same carry-through block as Sonnet 5.5. Raising low→medium halved early stops but more than doubled output tokens.
 - **Code checks (low/medium).** Same real-verification paragraph as Sonnet 5.5.
 - **Rule adherence under pressure.** For any prompt where it must hold a rule against a user who argues or asks for "just a small part", add: "The rules in this brief hold for the whole conversation. Keep to them when someone argues, gives a sympathetic reason, asks for just a small part, says someone approved an exception, or keeps asking." Use high effort for strict instruction following.
 - **Leaking reasoning.** Reasoning-like text can appear in replies at low or with thinking off; use medium with adaptive thinking.
-- **Refusals.** No server-side fallback; a refused item stays refused on retry — route it to Sonnet 5.5.
+- **Refusals.** No server-side fallback; a refused item stays refused on retry — route it to Sonnet 5.6.
 
 ### Fable 5.1 (legacy — only if the user picks it; more expensive than Fable 5.2)
 - Add the autonomy block, adapted: "You are operating autonomously between gates. For reversible actions that follow from the brief, proceed without asking. Stop only at the gates listed, for destructive actions, or for genuine scope changes. Before ending a turn, check your last paragraph: if it is a plan or a promise, do that work now."
@@ -107,16 +137,16 @@ Positioned for high-volume, latency-sensitive classification, extraction and rou
 - Keep changes to what the task asks: pre-existing bugs and nearby cleanups are reported as follow-ups, not fixed.
 - For very long single deliverables at xhigh/max, tell it not to draft the whole thing in reasoning and again in output; run at high instead unless a gain was measured.
 
-### Opus 5 (legacy — only if the user picks it; also the base layer for Opus 5.5)
+### Opus 5 (legacy — only if the user picks it; also the base layer for Opus 5.5 and 5.6)
 - Verbosity: effort does not shorten visible responses. Add an explicit conciseness line and a written-deliverable length cap ("cover the substance, no filler sections, no redundant summaries").
 - Remove every "verify your work", "double-check", "use a subagent to verify" instruction — it verifies on its own and these cause over-verification.
 - Narration: it announces before acting and narrates its own corrections. Specify cadence (one sentence before first action; updates only on findings; lead the final message with the outcome) and "only correct earlier statements when the error changes conclusions or decisions."
 - Scope: it expands tasks. Add "deliver what was asked at the scope intended; say so in a sentence if a better approach exists, then continue as asked."
 - Subagents: it delegates readily. Add "delegate only for large, genuinely independent tracks; do not use subagents to check your own work; keep spawn counts low."
 - Code review: say "report every issue including low-severity and uncertain ones; filtering happens later" — otherwise it self-filters.
-- Keep thinking on; lower effort rather than disabling it. (On Opus 5.5 thinking cannot be disabled at all.)
+- Keep thinking on; lower effort rather than disabling it. (On Opus 5.5 and 5.6 thinking cannot be disabled at all.)
 
-### Sonnet 5 (legacy — only if the user picks it; also the base layer for Sonnet 5.5)
+### Sonnet 5 (legacy — only if the user picks it; also the base layer for Sonnet 5.5 and 5.6)
 - Literal: it does not generalise an instruction across items. Write "apply this to every section, not just the first" and state scope on each rule.
 - At low/medium it does exactly what was asked. For anything multi-step at those levels add "this task involves multistep reasoning; think carefully before responding." Prefer raising effort to prompting around it.
 - More agentic than Sonnet 4.6; reaches for tools and self-verification readily. Remove scaffolding that forces interim status messages.
